@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Winds Duel — an elemental card clash</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <!-- ======================= TABLE ======================= -->
+  <section id="table" aria-label="Duel table">
+    <header id="topbar">
+      <div class="brand">✦ FOUR WINDS DUEL</div>
+      <div id="clash-info" class="pill">Clash 1</div>
+      <div id="tempest-info" class="pill pill-tempest" title="Every 6 clashes the tempest adds +1 damage">🌪 Tempest +0</div>
+      <div class="topbar-spacer"></div>
+      <button id="btn-rules" class="ghost-btn" type="button">? How to play</button>
+      <button id="btn-mute" class="ghost-btn" type="button" aria-label="Toggle sound">🔊</button>
+      <button id="btn-menu" class="ghost-btn" type="button">Menu</button>
+    </header>
+
+    <div id="board">
+      <aside id="left-panel">
+        <div id="wheel-slot"></div>
+        <div class="panel-box" id="stance-box">
+          <div class="panel-title">YOUR STANCE</div>
+          <div id="stance-buttons" role="radiogroup" aria-label="Stance"></div>
+          <div id="preview" aria-live="polite">Pick a card below.</div>
+          <button id="btn-clash" type="button" disabled>⚔ CLASH!</button>
+          <div class="keys-hint">Keys 1–5 pick · G guard · S surge · Enter clash</div>
+        </div>
+      </aside>
+
+      <main id="felt">
+        <div class="duelist foe-row">
+          <div class="duelist-card" id="foe-card"></div>
+          <div id="foe-hand" class="hand hand-foe" aria-label="Opponent hand"></div>
+        </div>
+
+        <div id="arena">
+          <div class="arena-slot" id="arena-foe">
+            <div class="slot-label">WARDEN COMMITS</div>
+            <div class="slot-body"></div>
+            <div class="slot-power"></div>
+          </div>
+          <div id="versus">
+            <div id="tell-badge" title="The Warden's readable intent">?</div>
+            <div id="versus-word">VS</div>
+            <div id="arena-banner" aria-live="polite"></div>
+          </div>
+          <div class="arena-slot" id="arena-player">
+            <div class="slot-label">YOUR CARD</div>
+            <div class="slot-body"></div>
+            <div class="slot-power"></div>
+          </div>
+        </div>
+
+        <div class="duelist player-row">
+          <div class="duelist-card" id="player-card"></div>
+          <div id="player-hand" class="hand hand-player" aria-label="Your hand"></div>
+        </div>
+      </main>
+
+      <aside id="right-panel">
+        <div class="panel-box" id="log-box">
+          <div class="panel-title">DUEL LOG</div>
+          <ol id="log"></ol>
+        </div>
+        <div class="panel-box" id="coach-box">
+          <div class="panel-title">COACH</div>
+          <p id="coach">Read the Warden's tell, then commit a card.</p>
+        </div>
+      </aside>
+    </div>
+    <div id="fx-layer" aria-hidden="true"></div>
+  </section>
+
+  <!-- ======================= TITLE ======================= -->
+  <section id="title-screen" aria-label="Title screen">
+    <div class="title-inner">
+      <div class="title-kicker">AN ELEMENTAL CARD CLASH</div>
+      <h1 class="title-logo">FOUR WINDS<br><span>DUEL</span></h1>
+      <div id="title-fan" aria-hidden="true"></div>
+      <p class="title-tag">Out-read the Warden. Every clash, both duelists commit a card in secret —
+        element, chain and nerve decide who bleeds. First to fall loses.</p>
+      <div class="title-steps">
+        <div><b>1 · READ</b><span>The Warden's tell: ⚔ Assault, 🛡 Guarded or 🌀 Trick</span></div>
+        <div><b>2 · COMMIT</b><span>Pick a card + stance. Ember&gt;Grove&gt;Storm&gt;Tide&gt;Ember (+3)</span></div>
+        <div><b>3 · CLASH</b><span>Higher power wounds. Chain wins, spend Focus, survive the tempest</span></div>
+      </div>
+      <div class="difficulty-row" role="radiogroup" aria-label="Difficulty"></div>
+      <button id="btn-play" type="button">▶ &nbsp;BEGIN THE DUEL</button>
+      <div class="title-foot">Keyboard + mouse · 26 HP each · hand of 5 · a duel lasts ~12 clashes</div>
+    </div>
+  </section>
+
+  <!-- ======================= END ======================= -->
+  <section id="end-screen" class="hidden" aria-label="Duel result">
+    <div class="end-inner">
+      <div id="end-kicker">THE WINDS DECIDE</div>
+      <h2 id="end-title">VICTORY</h2>
+      <p id="end-text"></p>
+      <div id="end-stats"></div>
+      <div class="end-buttons">
+        <button id="btn-rematch" type="button">↻ Rematch</button>
+        <button id="btn-end-menu" type="button" class="ghost-btn big">Title screen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= RULES ======================= -->
+  <section id="rules-modal" class="hidden" aria-label="How to play">
+    <div class="rules-inner">
+      <h2>How to play — 30 seconds</h2>
+      <ol>
+        <li><b>Both duelists have 26 HP and a hand of 5.</b> Each clash, the Warden commits a card face-down and shows a <b>tell</b>: ⚔ Assault (heavy card), 🛡 Guarded (halves damage taken), 🌀 Trick (light card or one hunting your chain).</li>
+        <li><b>You commit a card and a stance.</b> Strike is plain. Guard is −2 power but halves damage you take. Surge spends 1 Focus for +3 power. The loser of a clash gains Focus — comebacks are built in.</li>
+        <li><b>Power = rank + bonuses.</b> Element advantage is +3 (Ember beats Grove beats Storm beats Tide beats Ember), winning again with the same element chains for +2, Surge +3, Guard −2.</li>
+        <li><b>Higher power wounds</b> for the difference (max 7). A tie bursts: both take 2 and gain Focus. Card traits bend the rules — Pierce ignores Guard, Mend heals, Siphon feeds Focus, Thorn bites back.</li>
+        <li><b>The tempest rises:</b> every 6 clashes, all clash damage grows by +1. Duels always end. Reduce the Warden to 0 HP before it does the same to you.</li>
+      </ol>
+      <p class="rules-tip">Tip: a rank-4 in the right element with a chain (4+3+2=9) fells a naked 8. Save giants for when the tell says Trick.</p>
+      <button id="btn-rules-close" type="button">Back to the duel</button>
+    </div>
+  </section>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
